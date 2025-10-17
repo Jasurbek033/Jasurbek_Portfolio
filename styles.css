@@ -1,0 +1,110 @@
+/* File: css/styles.css */
+/* Minimal comments — faqat zarur sabablarga izohlar */
+
+/* --- Base --- */
+:root{
+  --bg1:#071021;
+  --bg2:#08192b;
+  --accent:#00ffd5;
+  --glass: rgba(255,255,255,0.06);
+  --glass-strong: rgba(255,255,255,0.08);
+  --text: #e9f0ff;
+  --muted:#b5c1d9;
+  --radius:16px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:var(--text);
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  position:relative;
+}
+
+/* Canvas sits behind content */
+#bg-canvas{
+  position:fixed;
+  inset:0;
+  z-index:0;
+}
+
+/* Container */
+.container{max-width:1200px;margin:0 auto;padding:20px;position:relative;z-index:2}
+
+/* Header */
+.site-header{position:fixed;top:0;left:0;right:0;padding:14px 0;z-index:3}
+.header-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:700;color:var(--text);text-decoration:none;font-size:1.1rem}
+.logo span{color:var(--accent)}
+.main-nav{display:flex;gap:18px}
+.main-nav a{color:var(--muted);text-decoration:none;font-weight:600}
+.main-nav a:hover{color:var(--accent)}
+
+/* Mobile menu button */
+.menu-btn{display:none;background:transparent;border:0;cursor:pointer}
+.menu-btn span{display:block;width:22px;height:2px;background:var(--text);margin:4px 0;border-radius:2px}
+
+/* Hero */
+.hero{padding-top:120px;padding-bottom:60px}
+.hero-grid{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start}
+.hero-card{padding:28px;border-radius:var(--radius);box-shadow:0 10px 40px rgba(0,0,0,0.6);background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));}
+.hero-card h1{font-size:2.2rem;margin:0 0 8px}
+.lead{color:var(--muted);margin-bottom:18px}
+.cta-row{display:flex;gap:12px;margin-bottom:18px}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#5af3ff);color:#001;box-shadow:0 8px 24px rgba(0,255,213,0.08)}
+.btn.outline{border:1px solid rgba(255,255,255,0.08);color:var(--text);background:transparent}
+
+/* Quick links */
+.quick-links{display:flex;gap:12px;margin-top:8px}
+.quick{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--text);box-shadow:0 6px 22px rgba(0,0,0,0.5)}
+.quick i{font-size:18px}
+.quick span{font-weight:600;color:var(--muted)}
+
+/* Social card */
+.social-card{padding:20px;border-radius:var(--radius);height:100%}
+.social-icons{display:flex;gap:12px;margin:12px 0}
+.social-icons a{font-size:22px;color:var(--text);text-decoration:none;padding:10px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center}
+.social-icons a:hover{transform:translateY(-4px);color:var(--accent)}
+
+/* Features */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:40px auto}
+.feature{padding:20px;border-radius:14px;text-align:center}
+.feature i{color:var(--accent);margin-bottom:12px}
+
+/* Glass style common */
+.glass{background:var(--glass);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.04);box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+
+/* Contact / about pages */
+.page-content{padding-top:100px;padding-bottom:60px}
+.info-block{padding:28px;border-radius:16px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.contact-info ul{list-style:none;padding:0;margin:0}
+.contact-info a{color:var(--accent);text-decoration:none}
+.contact-form input, .contact-form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.05);background:transparent;color:var(--text);resize:vertical}
+.form-actions{display:flex;gap:12px;margin-top:12px}
+.form-status{margin-top:10px;color:var(--muted)}
+
+/* Footer */
+.site-footer{padding:28px 0;color:var(--muted)}
+.footer-inner{display:flex;align-items:center;justify-content:space-between}
+
+/* Responsive */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:18px}
+  .features{grid-template-columns:1fr;place-items:stretch}
+  .contact-grid{grid-template-columns:1fr}
+  .main-nav{display:none}
+  .menu-btn{display:block}
+}
+
+/* small screens */
+@media (max-width:480px){
+  .logo{font-size:1rem}
+  .hero-card h1{font-size:1.6rem}
+}
